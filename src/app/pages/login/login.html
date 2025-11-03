@@ -1,1 +1,31 @@
-<p>login works!</p>
+<div class="parent">
+  <div class="login-card">
+    <div class="logo-circle">
+      <i class="fa fa-car"></i>
+    </div>
+    <h2 class="login-title">Welcome Back</h2>
+
+    <form>
+      <!-- Username -->
+      <div class="mb-3 position-relative">
+        <i class="fa fa-user input-icon"></i>
+        <input [(ngModel)]="loginObj.username" name="username" type="text" class="form-control" placeholder="Username" required />
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3 position-relative">
+        <i class="fa fa-lock input-icon"></i>
+        <input  [(ngModel)]="loginObj.password" name ="password" type="password" class="form-control" id="password" placeholder="Password" required />
+        <i class="fa fa-eye-slash eye-icon" id="togglePassword"></i>
+      </div>
+
+      <!-- Button -->
+      <button (click)="onLogin()" type="submit" class="btn btn-login">Login</button>
+    </form>
+
+    <p class="text-center text-white mt-3">
+      Don’t have an account?
+      <a href="#">Register</a>
+    </p>
+  </div>
+</div>

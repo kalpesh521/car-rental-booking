@@ -1,1 +1,41 @@
-<p>layout works!</p>
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-white" href="#">
+      <i class="fa fa-car"></i> RideSwift
+    </a>
+
+    <button class="navbar-toggler text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="fa fa-bars"></i>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav align-items-lg-center">
+
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/" ><i class="fa fa-home"></i> Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" routerLink="/vehicles" ><i class="fa fa-car"></i> Vehicles</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#"><i class="fa fa-car"></i> Cars</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#"><i class="fa fa-phone"></i> Contact</a>
+        </li>
+
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-login-nav px-4" href="#">
+            <i class="fa fa-sign-in"></i> Login
+          </a>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<router-outlet></router-outlet>
