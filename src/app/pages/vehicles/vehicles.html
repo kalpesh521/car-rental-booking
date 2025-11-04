@@ -1,91 +1,121 @@
 <div class="container my-5">
-<div class="row g-4">
+  <div class="row g-4">
+    <!-- ================= Cars List ================= -->
+    <div class="col-md-8"> 
+      <div class="row">
+        @for(item of carList; track $index) {
+        <div class="col-md-6 mb-4">
+          <div class="car-card card shadow">
+            <img [src]="item.carImage" class="card-img-top" alt="Car Image" />
 
-<!-- ================= Cars List ================= -->
-<div class="col-md-8">
-  <h3 class="section-title"><i class="fa fa-car"></i> Available Vehicles</h3>
+            <div class="card-body">
+              <h5 class="fw-bold">{{ item.brand }} {{ item.model }}</h5>
 
-  <div class="row">
+              <p class="mb-1"><i class="fa fa-id-card"></i> {{ item.regNo }}</p>
+              <p class="mb-1"><i class="fa fa-calendar"></i> {{ item.year }}</p>
+              <p class="mb-1"><i class="fa fa-paint-brush"></i> {{ item.color }}</p>
+              <p class="fw-bold text-primary"><i class="fa fa-inr"></i> {{ item.dailyRate }}/day</p>
 
-    <!-- Vehicle Card Example -->
-    <div class="col-md-6 mb-4">
-      <div class="car-card card shadow">
-       <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=80" 
- class="card-img-top" alt="Car Image">
-
-
-        <div class="card-body">
-          <h5 class="fw-bold">Toyota Corolla</h5>
-
-          <p class="mb-1"><i class="fa fa-id-card"></i> Reg No: MH-12-AB-1234</p>
-          <p class="mb-1"><i class="fa fa-building"></i> Brand: Toyota</p>
-          <p class="mb-1"><i class="fa fa-car"></i> Model: Corolla</p>
-          <p class="mb-1"><i class="fa fa-calendar"></i> Year: 2022</p>
-          <p class="mb-1"><i class="fa fa-paint-brush"></i> Color: White</p>
-          <p class="fw-bold text-primary"><i class="fa fa-inr"></i> 1200 / Day</p>
-
-          <button class="btn btn-primary w-100 book-btn"><i class="fa fa-check"></i> Book Now</button>
+              <button class="btn btn-primary w-100 book-btn">
+                <i class="fa fa-check"></i> Book Now
+              </button>
+            </div>
+          </div>
         </div>
+        }
       </div>
     </div>
 
-    <!-- Duplicate cards as needed -->
+    <!-- =============== Booking / Add Car Form =============== -->
+    <div class="col-md-4">
+      <div class="booking-box shadow">
+        <h4 class="text-primary fw-bold text-center mb-3">
+          <i class="fa fa-plus-circle"></i> Add / Book Car
+        </h4>
 
-  </div>
-</div>
+        <form>
+          <div class="mb-3 position-relative">
+            <i class="fa fa-building input-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="newCarObj.brand"
+              name="brand"
+              class="form-control"
+              placeholder="Brand"
+            />
+          </div>
 
-<!-- =============== Booking / Add Car Form =============== -->
-<div class="col-md-4">
-  <div class="booking-box shadow">
+          <div class="mb-3 position-relative">
+            <i class="fa fa-car input-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="newCarObj.model"
+              name="model"
+              class="form-control"
+              placeholder="Model"
+            />
+          </div>
 
-    <h4 class="text-primary fw-bold text-center mb-3"><i class="fa fa-plus-circle"></i> Add / Book Car</h4>
+          <div class="mb-3 position-relative">
+            <i class="fa fa-calendar input-icon"></i>
+            <input
+              type="number"
+              [(ngModel)]="newCarObj.year"
+              name="year"
+              class="form-control"
+              placeholder="Year"
+            />
+          </div>
 
-    <form>
+          <div class="mb-3 position-relative">
+            <i class="fa fa-paint-brush input-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="newCarObj.color"
+              name="color"
+              class="form-control"
+              placeholder="Color"
+            />
+          </div>
 
-      <div class="mb-3 position-relative">
-        <i class="fa fa-id-card input-icon"></i>
-        <input type="text" [(ngModel)]="newCarObj.carId" name="carid" class="form-control" placeholder="Car ID">
+          <div class="mb-3 position-relative">
+            <i class="fa fa-money input-icon"></i>
+            <input
+              type="number"
+              [(ngModel)]="newCarObj.dailyRate"
+              name="dailyRate"
+              class="form-control"
+              placeholder="Daily Rate"
+            />
+          </div>
+
+          <div class="mb-3 position-relative">
+            <i class="fa fa-image input-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="newCarObj.carImage"
+              name="carImage"
+              class="form-control"
+              placeholder="Car Image URL"
+            />
+          </div>
+
+          <div class="mb-3 position-relative">
+            <i class="fa fa-id-badge input-icon"></i>
+            <input
+              type="text"
+              [(ngModel)]="newCarObj.regNo"
+              name="regNo"
+              class="form-control"
+              placeholder="Registration No"
+            />
+          </div>
+
+          <button type="button" class="btn btn-primary w-100 btn-book-submit" (click)="onSaveCar()">
+            <i class="fa fa-save"></i> Submit
+          </button>
+        </form>
       </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-building input-icon"></i>
-        <input type="text"  [(ngModel)]="newCarObj.brand" name="brand" class="form-control" placeholder="Brand">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-car input-icon"></i>
-        <input type="text"  [(ngModel)]="newCarObj.model" name="model" class="form-control" placeholder="Model">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-calendar input-icon"></i>
-        <input type="number"  [(ngModel)]="newCarObj.year" name="year" class="form-control" placeholder="Year">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-paint-brush input-icon"></i>
-        <input type="text"  [(ngModel)]="newCarObj.color" name="color" class="form-control" placeholder="Color">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-money input-icon"></i>
-        <input type="number"  [(ngModel)]="newCarObj.dailyRate" name="dailyRate" class="form-control" placeholder="Daily Rate">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-image input-icon"></i>
-        <input type="text"  [(ngModel)]="newCarObj.carImage" name="carImage" class="form-control" placeholder="Car Image URL">
-      </div>
-
-      <div class="mb-3 position-relative">
-        <i class="fa fa-id-badge input-icon"></i>
-        <input type="text"  [(ngModel)]="newCarObj.regNo" name="regNo" class="form-control" placeholder="Registration No">
-      </div>
-
-      <button class="btn btn-primary w-100 btn-book-submit" (click) = "onSaveCar()">
-        <i class="fa fa-save"></i> Submit
-      </button>
-
-    </form>
+    </div>
   </div>
 </div>

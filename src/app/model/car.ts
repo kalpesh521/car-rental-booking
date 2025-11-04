@@ -1,5 +1,5 @@
 export class  CarModel {
-  carId: number;
+  carId?: number;
   brand: string;
   model: string;
   year: number;
@@ -9,7 +9,7 @@ export class  CarModel {
   regNo: string;
 
   constructor(){
-    this.carId =0;
+    this.carId = undefined;
     this.brand ='';
     this.model = '';
     this.year=0;
